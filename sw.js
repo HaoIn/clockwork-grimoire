@@ -1,7 +1,5 @@
-// Offline-first Service Worker (single-file bundle)
-const CACHE_NAME = 'clockwork-grimoire-single-v1';
+const CACHE_NAME = 'ticktale-en-v3';
 const APP_ASSETS = ['./', './index.html', './manifest.json'];
-
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(APP_ASSETS)).then(() => self.skipWaiting()));
 });
