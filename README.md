@@ -4,13 +4,13 @@ English-only, iPad-first, offline-ready **Blood on the Clocktower** Storyteller 
 Zero build step — just static HTML/CSS/JS with all **181 official Pandemonium Institute roles**, official **night order**, and official **jinxes**.
 
 ## Highlights
-- **iPad-Native Grimoire**: Stays visible in *both* Portrait and Landscape, plus mobile bottom-tab navigation.
-- **Drag & Drop Feel**: Drag seats around the circle to swap, and drag **Reminder Tokens** directly onto players.
-- **Assist, Never Lock**: Auto-calculates Empath, Chef, Clockmaker, Baron/Fang Gu setup counts, Butler voting hint, and official Jinxes — with instant manual overrides for every state (Alive/Dead, Shroud, Ghost Vote, Alignment, Drunk, Poisoned, Mad, Perceived Role).
-- **Full Night & Day Toolkit**: Official First/Other Night order, configurable countdown timer with brass chime bell, animated **Clockhand Nomination & Voting** overlay, Blind Vote mode, Fake Claim tracker, and **Freeform Storyteller Notes**.
-- **Single-Device Privacy Shield**: Hold-to-reveal **Show Card** composer (up to 3 role icons, big info numbers, custom text) + **Pass-to-Draw Bag** mode.
-- **100% Offline & Zero-Latency**: Auto-saves to `localStorage`, save slots, game JSON backup/restore, **Custom Script Builder**, official script JSON import/export, **PNG Script Sheet**, and print-ready view.
-- **Themes**: Midnight Velvet, Candlelit Parchment, and OLED Ink.
+- **3 Modes in One Tap**:
+  - **⚡ Tracker** *(default)*: Low-click companion built to sit beside a real felt Grimoire — 1-tap `💀/🧪/🍺/😇` status toggles, single-scroll Night Checklist with inline info/target pills, Quick Vote stepper, and 1-tap Execution.
+  - **◯ Grimoire**: Full interactive iPad-native circular table (Landscape & Portrait) with drag-and-drop seats/reminders and glowing blue/red clockhand voting.
+  - **🏆 Review**: Post-game player recap with Good/Evil winner banner, full role reveal (+ bluffs & fake roles), phase-by-phase story stepper, **Copy Recap**, and **Save PNG**.
+- **All 181 Official Roles**: Official Pandemonium Institute night order, jinxes, 10 built-in scripts, Custom Script Builder, and official JSON import/export.
+- **Single-Device Privacy Shield**: Hold-to-reveal **Show Card** composer + **Pass-to-Draw Bag** mode.
+- **100% Offline & Zero-Latency**: Auto-saves to `localStorage`, save slots, game JSON backup/restore, **PNG Script Sheet**, printable view, and 3 themes (Midnight, Parchment, OLED).
 
 ## Host Free on GitHub Pages (2 Minutes)
 1. Create a new public repo on [GitHub](https://github.com/new) (e.g. `clockwork-grimoire`).
