@@ -1,0 +1,18 @@
+{
+  "name": "Clockwork Grimoire — BOTC Storyteller",
+  "short_name": "Grimoire",
+  "description": "English-only, iPad-first, offline-ready Blood on the Clocktower Storyteller Grimoire.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0c14",
+  "theme_color": "#14111c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='38' fill='%2314111c'/%3E%3Ccircle cx='96' cy='96' r='68' fill='none' stroke='%23d4a75c' stroke-width='8'/%3E%3Ccircle cx='96' cy='96' r='52' fill='%231d1629' stroke='%23d4a75c' stroke-opacity='0.35' stroke-width='2'/%3E%3Cline x1='96' y1='96' x2='96' y2='44' stroke='%23d4a75c' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='96' y1='96' x2='132' y2='112' stroke='%23c43c4d' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='96' cy='96' r='7' fill='%23f5ead4'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

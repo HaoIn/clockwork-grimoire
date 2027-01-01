@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Grimoire" />
+  <meta name="theme-color" content="#120f1a" />
+  <title>Clockwork Grimoire — BOTC Storyteller</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-mobile-tab="grimoire">
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true">🕰</span>
+        <div class="brand-text">
+          <h1>Clockwork Grimoire</h1>
+          <span id="header-subtitle">Trouble Brewing · Setup</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="View Mode">
+        <button class="mode-btn" data-mode-btn="companion" role="tab">⚡ <span>Tracker</span></button>
+        <button class="mode-btn" data-mode-btn="grimoire" role="tab">◯ <span>Grimoire</span></button>
+        <button class="mode-btn" data-mode-btn="review" role="tab">🏆 <span>Review</span></button>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-undo" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button class="icon-btn" id="btn-redo" data-action="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+        <button class="top-pill primary" data-action="open-show" title="Show role or card to player">👁 <span>Show</span></button>
+        <button class="top-pill" data-action="open-shield" title="Instant Privacy Shield">🔒 <span class="hide-xs">Shield</span></button>
+        <button class="icon-btn" data-action="toggle-panel" title="Toggle Side Panel" aria-label="Toggle Panel">◫</button>
+        <button class="icon-btn" data-action="open-settings" title="Settings &amp; Saves" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <!-- Main Adaptive Workspace (Split on Desktop, Landscape iPad, AND Portrait iPad!) -->
+    <main class="workspace" id="workspace-grimoire">
+      <section id="grimoire-pane" class="grimoire-pane" aria-label="Grimoire Table"></section>
+      <aside id="side-panel" class="side-panel" aria-label="Storyteller Controls"></aside>
+    </main>
+
+    <!-- Low-Click Companion Tracker & Post-Game Review -->
+    <section id="companion-pane" class="full-mode-pane" aria-label="Companion Tracker"></section>
+    <section id="review-pane" class="full-mode-pane" aria-label="Post-Game Review"></section>
+
+    <!-- Mobile Bottom Navigation (< 768px only) -->
+    <nav class="mobile-nav" aria-label="Navigation">
+      <button class="mob-tab active" data-mobile-tab="grimoire"><span>◯</span><small>Table</small></button>
+      <button class="mob-tab" data-mobile-tab="setup"><span>⚙</span><small>Setup</small></button>
+      <button class="mob-tab" data-mobile-tab="night"><span>🌙</span><small>Night</small></button>
+      <button class="mob-tab" data-mobile-tab="day"><span>☀</span><small>Day</small></button>
+      <button class="mob-tab" data-mobile-tab="script"><span>📜</span><small>Script</small></button>
+      <button class="mob-tab" data-mobile-tab="log"><span>📝</span><small>Log</small></button>
+    </nav>
+  </div>
+
+  <!-- Modals, Full-Screen Privacy Shield & Toast -->
+  <div id="modal-root" class="modal-root"></div>
+  <div id="shield-root" class="shield-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-build scripts (works offline, on GitHub Pages, AND even from file://!) -->
+  <script src="./data/botc-data.js"></script>
+  <script src="./data/scripts.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/state.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/grimoire.js"></script>
+  <script src="./js/panels.js"></script>
+  <script src="./js/companion.js"></script>
+  <script src="./js/modals.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
