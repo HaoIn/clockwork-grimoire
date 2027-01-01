@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light" data-phase="setup">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="The TickTale" />
@@ -91,13 +91,15 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
+  min-height: 100%;
   font-family: var(--font-body);
   font-size: 14.5px;
   line-height: 1.5;
   color: var(--ink1);
   background: var(--sky);
-  background-attachment: fixed;
+  background-attachment: scroll;
   overflow: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 button, input, select { font: inherit; color: inherit; }
@@ -254,17 +256,24 @@ button { cursor: pointer; border: none; background: none; }
   display: flex;
   flex-direction: column;
   background: var(--sheet);
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .tt-scroll-pad {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 /* Panel Header Row (Phase + Layout Toggle) */
@@ -500,7 +509,18 @@ button { cursor: pointer; border: none; background: none; }
 .tt-stepper span { min-width: 34px; text-align: center; font-weight: 700; font-family: var(--font-display); }
 
 /* Night Order & Exact 5-Row Action Card */
-.tt-night-wrap { flex: 1; display: flex; flex-direction: column; padding: 12px 14px; gap: 10px; overflow-y: auto; }
+.tt-night-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  gap: 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
 .tt-night-head { display: flex; align-items: center; justify-content: space-between; }
 .tt-night-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; }
 
@@ -508,6 +528,9 @@ button { cursor: pointer; border: none; background: none; }
   display: flex; gap: 6px;
   overflow-x: auto; padding-bottom: 4px;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  flex-shrink: 0;
 }
 .tt-step-tab {
   flex-shrink: 0;
@@ -568,7 +591,15 @@ button { cursor: pointer; border: none; background: none; }
   display: flex; flex-direction: column; justify-content: center;
 }
 .ac-well.center { align-items: center; text-align: center; }
-.ac-well.dawn-scroll { justify-content: flex-start; overflow-y: auto; gap: 6px; }
+.ac-well.dawn-scroll {
+  justify-content: flex-start;
+  overflow-y: auto;
+  gap: 6px;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
 .ac-effects { font-size: 0.78rem; color: var(--ink2); min-height: 34px; }
 .warn-txt { color: var(--cta); font-weight: 700; }
 
@@ -675,7 +706,17 @@ button { cursor: pointer; border: none; background: none; }
 .tt-log-item { font-size: 0.78rem; padding: 3px 0; color: var(--ink2); }
 
 /* Modals */
-.tt-modal-root { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; }
+.tt-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .tt-modal-root.open { display: flex; }
 .tt-backdrop { position: absolute; inset: 0; background: rgba(17, 24, 39, 0.56); backdrop-filter: blur(3px); }
 .tt-modal {
@@ -693,7 +734,15 @@ button { cursor: pointer; border: none; background: none; }
 .tt-modal-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--tone-line); background: var(--alt); }
 .tt-modal-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.08rem; }
 .tt-icon-x { font-size: 1rem; padding: 4px 8px; border-radius: 6px; color: var(--ink2); }
-.tt-modal-body { padding: 14px 16px; overflow-y: auto; }
+.tt-modal-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+}
 
 .tt-script-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tt-script-tile {
@@ -706,7 +755,17 @@ button { cursor: pointer; border: none; background: none; }
 .tt-script-tile small { font-size: 0.7rem; color: var(--metal); }
 .tt-script-tile span { font-size: 0.7rem; color: var(--ink3); line-height: 1.3; }
 
-.tt-dist-table { display: flex; flex-direction: column; gap: 4px; max-height: 44dvh; overflow-y: auto; }
+.tt-dist-table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 44dvh;
+  overflow-y: auto;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
 .tt-dt-row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: var(--well); font-size: 0.82rem; }
 .tt-dt-num { width: 28px; color: var(--ink3); font-weight: 700; }
 .tt-dt-role { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
@@ -732,7 +791,17 @@ button { cursor: pointer; border: none; background: none; }
 .tt-seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); gap: 4px; background: var(--alt); padding: 4px; border-radius: 8px; }
 .tt-seg button { padding: 7px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--ink2); }
 .tt-seg button.active { background: var(--well); color: var(--ink1); box-shadow: 0 1px 4px var(--shadow); }
-.tt-special-list { display: flex; flex-direction: column; gap: 6px; max-height: 45dvh; overflow-y: auto; }
+.tt-special-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 45dvh;
+  overflow-y: auto;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
 .tt-menu-group { display: flex; flex-direction: column; gap: 6px; }
 .tt-menu-btn { padding: 10px 12px; border-radius: 8px; background: var(--well); border: 1px solid var(--tone-line); text-align: left; font-weight: 600; font-size: 0.86rem; }
 
@@ -792,7 +861,19 @@ button { cursor: pointer; border: none; background: none; }
   body:not([data-tt-mob="table"]) .tt-col-left { display: none; }
   .tt-col-right .tt-folder-rail { display: none; }
   .tt-script-grid { grid-template-columns: 1fr; }
-  .tt-long-list { flex: 1; overflow-y: auto; padding: 8px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
+  .tt-long-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    align-content: start;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+  }
   .tt-long-row { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 7px; background: var(--well); border: 1px solid var(--tone-line); text-align: left; }
   .tt-long-row.is-dead { opacity: 0.55; }
   .tt-long-num { width: 16px; font-weight: 700; color: var(--ink3); font-size: 0.72rem; }
@@ -811,8 +892,11 @@ button { cursor: pointer; border: none; background: none; }
 
 /* High-res Script Sheet PNG Preview */
 .tt-png-preview-wrap {
-  max-height: 58dvh;
+  max-height: 62dvh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
   border-radius: 8px;
   border: 1px solid var(--tone-line);
   background: var(--alt);
@@ -4174,8 +4258,8 @@ window.GrimUtils = (() => {
     const init = escapeHtml(initials(role.name));
     const cls = opts.className ? ` ${opts.className}` : '';
     return `<span class="role-icon-wrap${cls}" style="width:${size}px;height:${size}px;--ic:${color};" data-role-id="${escapeHtml(role.id)}">
-      <img src="${escapeHtml(url)}" alt="${escapeHtml(role.name)}" loading="lazy" decoding="async"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <img src="${escapeHtml(url)}" alt="${escapeHtml(role.name)}" crossorigin="anonymous" decoding="async"
+           onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src+(this.src.includes('?')?'&':'?')+'v=2';return;}this.style.display='none';this.nextElementSibling.style.display='flex';" />
       <span class="role-icon-fallback" style="display:none;color:${color};">${init}</span>
     </span>`;
   }
@@ -6693,14 +6777,15 @@ window.TTModals = (() => {
   }
 
   function loadCorsImage(url) {
-    return new Promise((resolve) => {
+    const tryLoad = (src) => new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      const timer = setTimeout(() => resolve(null), 4000);
+      const timer = setTimeout(() => resolve(null), 9000);
       img.onload = () => { clearTimeout(timer); resolve(img); };
       img.onerror = () => { clearTimeout(timer); resolve(null); };
-      img.src = url;
+      img.src = src;
     });
+    return tryLoad(url).then((img) => img || tryLoad(`${url}${url.includes('?') ? '&' : '?'}cors=1`));
   }
 
   function wrapCanvasText(ctx, text, maxWidth) {
